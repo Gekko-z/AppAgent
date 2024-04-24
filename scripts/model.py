@@ -28,6 +28,7 @@ class OpenAIModel(BaseModel):
         self.max_tokens = max_tokens
 
     def get_model_response(self, prompt: str, images: List[str]) -> (bool, str):
+        print("-------- get_model_response start")
         content = [
             {
                 "type": "text",
@@ -58,6 +59,7 @@ class OpenAIModel(BaseModel):
             "max_tokens": self.max_tokens
         }
         response = requests.post(self.base_url, headers=headers, json=payload).json()
+        print("--------response:", response)
         if "error" not in response:
             usage = response["usage"]
             prompt_tokens = usage["prompt_tokens"]
@@ -77,6 +79,7 @@ class QwenModel(BaseModel):
         dashscope.api_key = api_key
 
     def get_model_response(self, prompt: str, images: List[str]) -> (bool, str):
+        print("QwenModel start prompt")
         content = [{
             "text": prompt
         }]
@@ -92,6 +95,7 @@ class QwenModel(BaseModel):
             }
         ]
         response = dashscope.MultiModalConversation.call(model=self.model, messages=messages)
+        print("QwenModel response:", response)
         if response.status_code == HTTPStatus.OK:
             return True, response.output.choices[0].message.content[0]["text"]
         else:
@@ -137,6 +141,7 @@ def parse_explore_rsp(rsp):
             print_with_color(f"ERROR: Undefined act {act_name}!", "red")
             return ["ERROR"]
     except Exception as e:
+        print("res:{}", rsp)
         print_with_color(f"ERROR: an exception occurs while parsing the model response: {e}", "red")
         print_with_color(rsp, "red")
         return ["ERROR"]

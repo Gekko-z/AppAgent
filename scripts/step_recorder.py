@@ -81,10 +81,11 @@ with open(task_desc_path, "w") as f:
 print_with_color("All interactive elements on the screen are labeled with red and blue numeric tags. Elements "
                  "labeled with red tags are clickable elements; elements labeled with blue tags are scrollable "
                  "elements.", "blue")
-
+print("Press any key to continue...")
 step = 0
 while True:
     step += 1
+    print("start step: " + str(step))
     screenshot_path = controller.get_screenshot(f"{demo_name}_{step}", raw_ss_dir)
     xml_path = controller.get_xml(f"{demo_name}_{step}", xml_dir)
     if screenshot_path == "ERROR" or xml_path == "ERROR":
@@ -109,10 +110,15 @@ while True:
             elem_list.append(elem)
     labeled_img = draw_bbox_multi(screenshot_path, os.path.join(labeled_ss_dir, f"{demo_name}_{step}.png"), elem_list,
                                   True)
+    print("imshow start")
     cv2.imshow("image", labeled_img)
+    print("imshow end")
     cv2.waitKey(0)
+    print("destroy windows")
     cv2.destroyAllWindows()
+    print("destroy finish")
     user_input = "xxx"
+    print("user input: ", user_input)
     print_with_color("Choose one of the following actions you want to perform on the current screen:\ntap, text, long "
                      "press, swipe, stop", "blue")
     while user_input.lower() != "tap" and user_input.lower() != "text" and user_input.lower() != "long press" \
