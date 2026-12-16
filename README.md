@@ -104,8 +104,7 @@ Other parameters in `config.yaml` are well commented. Modify them as you need.
 You can also try `qwen-vl-max` (通义千问-VL) as the alternative multi-modal model to power the AppAgent. The model is currently 
 free to use but its performance in the context of AppAgent is poorer compared with GPT-4V.
 
-To use it, you should create an Alibaba Cloud account and [create a Dashscope API key](https://help.aliyun.com/zh/dashscope/developer-reference/activate-dashscope-and-create-an-api-key?spm=a2c4g.11186623.0.i1) to fill in the `DASHSCOPE_API_KEY` field 
-in the `config.yaml` file. Change the `MODEL` field from `OpenAI` to `Qwen` as well.
+To use it, you should create an Alibaba Cloud account and [create a Dashscope API key](https://help.aliyun.com/zh/dashscope/developer-reference/activate-dashscope-and-create-an-api-key?spm=a2c4g.11186623.0.i1) and set the `DASHSCOPE_API_KEY` environment variable before running AppAgent. Do not store the key in `config.yaml`. Change the `MODEL` field from `OpenAI` to `Qwen` as well.
 
 If you want to test AppAgent using your own models, you should write a new model class in `scripts/model.py` accordingly.
 

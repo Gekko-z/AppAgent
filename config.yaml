@@ -8,7 +8,7 @@ MAX_TOKENS: 300  # The max token limit for the response completion
 TEMPERATURE: 0.0  # The temperature of the model: the lower the value, the more consistent the output of the model
 REQUEST_INTERVAL: 10  # Time in seconds between consecutive GPT-4V requests
 
-DASHSCOPE_API_KEY: "sk-a6febe6168f64217b94e3853d0ba28aa"  # The dashscope API key that gives you access to Qwen-VL model
+# Set the DASHSCOPE_API_KEY environment variable before running the Qwen model.
 #QWEN_MODEL: "qwen-vl-max"
 QWEN_MODEL: "qwen-vl-plus"
 
